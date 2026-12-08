@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Immersion • Navy Blue &amp; Champagne Gold 6-Cut Photobooth</title>
+
+    <!-- Google Fonts (Great Vibes & Alex Brush for Amoresa-style luxury calligraphy) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#102347',
+                            900: '#09152e',
+                            950: '#050c1c'
+                        },
+                        gold: {
+                            400: '#f5d061',
+                            500: '#d4af37',
+                            600: '#aa821e'
+                        }
+                    },
+                    fontFamily: {
+                        calligraphy: ['"Great Vibes"', '"Alex Brush"', 'cursive'],
+                        serif: ['"Cinzel"', 'serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 15% 12%, rgba(9, 21, 46, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 88%, rgba(212, 175, 55, 0.1) 0%, transparent 45%),
+                linear-gradient(rgba(9, 21, 46, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(9, 21, 46, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+        }
+
+        .studio-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid #cbd5e1;
+            box-shadow: 0 14px 34px -12px rgba(11, 23, 66, 0.12);
+        }
+
+        .ctrl-btn {
+            background: #f8fafc;
+            color: #1e293b;
+            border: 1.5px solid #cbd5e1;
+            transition: all 0.16s ease;
+        }
+        .ctrl-btn:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+        .ctrl-btn.active {
+            background: linear-gradient(135deg, #102347, #050c1c);
+            color: #f5d061;
+            border-color: #d4af37;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(5, 12, 28, 0.25);
+        }
+
+        @keyframes cameraFlash {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        .flash-active {
+            animation: cameraFlash 0.45s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-navy-900 selection:text-amber-200">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-[1000] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- TOP STUDIO HEADER -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-8 py-3.5 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-navy-800 to-navy-950 border border-amber-400/60 flex items-center justify-center text-amber-300 shadow-md">
+                    <i class="fa-solid fa-feather-pointed text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-serif text-base sm:text-xl font-bold text-navy-950 tracking-wide leading-none">WORK IMMERSION BOOTH</h1>
+                        <span class="px-2 py-0.5 rounded-md bg-navy-900 border border-amber-400/60 font-mono text-[10px] text-amber-200 font-bold">NAVY CALLIGRAPHY • 6-CUT</span>
+                    </div>
+                    <p class="font-mono text-[10px] text-slate-500 tracking-wider uppercase mt-1">DEEP NAVY BLUE • AMORESA SCRIPT • CHAMPAGNE GOLD &amp; WAX SEAL • 1.9 × 3.3</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 font-mono text-xs text-slate-700">
+                    <span class="text-slate-400">CAPTURED:</span>
+                    <span id="dash-captured-count" class="font-bold text-navy-900">0 / 6</span>
+                </div>
+                <button id="btn-toggle-sound" class="ctrl-btn px-3.5 py-1.5 rounded-xl font-mono text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-volume-high" id="sound-icon"></i>
+                    <span class="hidden sm:inline" id="sound-label">SFX ON</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN STUDIO WORKSPACE -->
+    <main class="flex-grow py-6 px-4 sm:px-6 relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- LEFT COLUMN: VIEWFINDER, FILTERS, TEXT CUSTOMIZER & 6 SLOTS (7 cols) -->
+            <div class="lg:col-span-7 flex flex-col gap-6">
+
+                <!-- 1. LIVE CAMERA VIEWFINDER -->
+                <div class="studio-card rounded-3xl p-4 sm:p-5 flex flex-col">
+                    <div class="w-full flex items-center justify-between px-3 py-2 bg-slate-100 rounded-xl border border-slate-200 mb-3 font-mono text-xs text-slate-700">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" id="status-indicator"></span>
+                            <span id="status-text" class="font-semibold">WEBCAM FEED LIVE</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <select id="camera-select" class="bg-white text-slate-800 border border-slate-300 rounded px-2 py-1 text-xs focus:outline-none hidden max-w-[140px] truncate">
+                                <option value="">Default Camera</option>
+                            </select>
+                            <button id="btn-mirror-toggle" class="hover:text-royal-800 transition-colors font-semibold">
+                                <i class="fa-solid fa-arrows-rotate mr-1"></i> MIRROR
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Camera Error Fallback Banner -->
+                    <div id="camera-error-banner" class="w-full bg-rose-50 border border-rose-300 p-3 rounded-2xl mb-3 font-mono text-xs text-rose-800 hidden flex flex-col gap-2 text-center">
+                        <span id="camera-error-msg">⚠️ Camera permission blocked or unavailable. Using Scenic Demo Feed.</span>
+                        <div class="flex justify-center gap-2">
+                            <button id="btn-retry-camera" class="px-3 py-1 rounded-lg bg-royal-800 text-white font-bold hover:bg-royal-900">RETRY CAMERA</button>
+                            <button id="btn-use-demo" class="px-3 py-1 rounded-lg bg-white text-slate-800 border border-slate-300">USE DEMO</button>
+                        </div>
+                    </div>
+
+                    <!-- Live Canvas -->
+                    <div class="relative w-full aspect-[4/3] bg-slate-950 rounded-2xl overflow-hidden border-2 border-slate-300 flex items-center justify-center shadow-md">
+                        <video id="webcam-video" autoplay playsinline webkit-playsinline muted class="hidden"></video>
+                        <canvas id="studio-canvas" class="w-full h-full object-cover"></canvas>
+
+                        <div id="camera-flash" class="absolute inset-0 bg-white opacity-0 pointer-events-none z-40"></div>
+
+                        <!-- Countdown Overlay -->
+                        <div id="countdown-overlay" class="absolute inset-0 bg-royal-950/85 backdrop-blur-sm flex flex-col items-center justify-center z-30 opacity-0 pointer-events-none transition-opacity duration-200">
+                            <span id="countdown-text" class="font-serif font-extrabold text-8xl text-amber-300 drop-shadow-[0_0_24px_rgba(250,204,21,0.85)]">3</span>
+                            <span class="font-mono text-xs text-blue-200 uppercase tracking-widest mt-3">POSE FOR PHOTO <span id="countdown-frame-num">1</span> / 6</span>
+                        </div>
+
+                        <div class="absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-white/95 border border-slate-300 font-mono text-xs text-slate-900 flex items-center gap-2 shadow">
+                            <span>TARGET SLOT:</span>
+                            <span id="active-frame-badge" class="w-5 h-5 rounded-full bg-royal-800 text-amber-300 font-bold flex items-center justify-center">1</span>
+                        </div>
+
+                        <div id="face-prop-hint" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full bg-navy-950/85 border border-amber-400/50 font-mono text-[10px] text-amber-200 pointer-events-none whitespace-nowrap">
+                            DRAG ACCESSORY ON FACE TO POSITION
+                        </div>
+                    </div>
+
+                    <div class="w-full flex items-center justify-between mt-3 px-1 font-mono text-xs text-slate-500">
+                        <button id="btn-toggle-demo" class="hover:text-royal-800 font-semibold transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-repeat"></i>
+                            <span id="demo-toggle-text">SWITCH TO DEMO FEED</span>
+                        </button>
+                        <span>2 × 3 COLLAGE LAYOUT</span>
+                    </div>
+                </div>
+                    <!-- Customize Date, Title & Face Accessories -->
+                    <div>
+                        <label class="block font-mono text-xs text-slate-800 uppercase tracking-wider mb-2 font-bold">
+                            2. CALLIGRAPHY TITLE &amp; DATE (1.9 × 3.3 STRIP)
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <span class="block font-mono text-[10px] text-slate-500 mb-1">AMORESA SCRIPT TITLE</span>
+                                <input id="input-main-title" type="text" value="Work Immersion" maxlength="24" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-sans text-xs font-semibold text-slate-900 focus:outline-none focus:border-navy-900">
+                            </div>
+                            <div>
+                                <span class="block font-mono text-[10px] text-slate-500 mb-1">DATE STAMP</span>
+                                <input id="input-date-stamp" type="text" value="12.09.2026" maxlength="18" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs font-semibold text-slate-900 focus:outline-none focus:border-navy-900">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Face Accessories Filter -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="block font-mono text-xs text-slate-800 uppercase tracking-wider font-bold">
+                                3. FACE ACCESSORIES FILTER
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono text-[10px] text-slate-500">SCALE:</span>
+                                <input id="prop-scale-slider" type="range" min="0.6" max="1.6" step="0.05" value="1" class="w-20 accent-navy-900 cursor-pointer">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button data-prop="none" class="prop-btn ctrl-btn py-2 px-2 rounded-xl font-mono text-[11px] active text-center">🚫 None</button>
+                            <button data-prop="glasses" class="prop-btn ctrl-btn py-2 px-2 rounded-xl font-mono text-[11px] text-center">👓 Classic Glasses</button>
+                            <button data-prop="aviators" class="prop-btn ctrl-btn py-2 px-2 rounded-xl font-mono text-[11px] text-center">🕶️ Gold Aviators</button>
+                            <button data-prop="cat-ears" class="prop-btn ctrl-btn py-2 px-2 rounded-xl font-mono text-[11px] text-center">🐱 Cat Ears</button>
+                            <button data-prop="tiara" class="prop-btn ctrl-btn py-2 px-2 rounded-xl font-mono text-[11px] text-center">👑 Gold Tiara</button>
+                            <button data-prop="blush" class="prop-btn ctrl-btn py-2 px-2 rounded-xl font-mono text-[11px] text-center">🌸 Rosy Blush</button>
+                            <button data-prop="hairpins" class="prop-btn ctrl-btn py-2 px-2 rounded-xl font-mono text-[11px] text-center">⭐ Star Clips</button>
+                            <button data-prop="glasses-blush" class="prop-btn ctrl-btn py-2 px-2 rounded-xl font-mono text-[11px] text-center">✨ Glasses + Blush</button>
+                        </div>
+                    </div>
+
+                    <!-- 6 Photo Slots Manager -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="block font-mono text-xs text-slate-800 uppercase tracking-wider font-bold">
+                                4. 6-PHOTO COLLAGE SLOTS (CLICK SLOT OR UPLOAD)
+                            </label>
+                            <span class="font-mono text-[11px] text-slate-500">SLOTS 1 – 6</span>
+                        </div>
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="frames-picker-grid"></div>
+                        <input type="file" id="frame-file-input" accept="image/*" class="hidden">
+                    </div>
+
+                    <!-- Capture Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <button id="btn-start-full-session" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-royal-800 to-royal-950 border border-amber-400/50 text-amber-200 font-serif font-bold text-xs tracking-wider shadow-md hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>AUTO SHOOT ALL 6 PHOTOS</span>
+                        </button>
+                        <button id="btn-snap-single-frame" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-600 text-royal-950 font-serif font-bold text-xs tracking-wider shadow-md hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>SNAP SLOT <span id="btn-active-frame-num">1</span></span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: LIVE WORK IMMERSION PHOTOSTRIP PREVIEW & EXPORT (5 cols) -->
+            <div class="lg:col-span-5 flex flex-col items-center studio-card rounded-3xl p-5 min-h-[700px]">
+                <div class="w-full flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+                    <span class="font-serif font-bold text-xs sm:text-sm text-navy-950 tracking-wide">NAVY STRIP PREVIEW</span>
+                    <span class="font-mono text-xs text-amber-200 bg-navy-900 border border-amber-400/60 font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-ruler-combined mr-1"></i>1.9 × 3.3 • 6 PICS</span>
+                </div>
+
+                <canvas id="strip-export-canvas" class="hidden"></canvas>
+
+                <div class="relative w-full max-w-[330px] flex justify-center my-auto py-3 px-3 rounded-2xl bg-slate-100 border border-slate-200">
+                    <img id="strip-preview-img" src="" alt="Work Immersion Photobooth Strip Preview" class="rounded-md shadow-2xl max-h-[620px] w-auto object-contain transition-all duration-300">
+                </div>
+
+                <div class="w-full flex flex-col gap-2.5 mt-4 pt-4 border-t border-slate-200">
+                    <button id="btn-download-png" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-royal-800 to-royal-950 border border-amber-400/50 text-amber-200 font-serif font-bold text-xs tracking-wider hover:brightness-110 transition-all shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>DOWNLOAD WORK IMMERSION STRIP (PNG)</span>
+                    </button>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="btn-copy-image" class="ctrl-btn py-2.5 rounded-xl font-mono text-xs flex items-center justify-center gap-1.5 font-semibold">
+                            <i class="fa-solid fa-copy text-royal-800"></i>
+                            <span>Copy Image</span>
+                        </button>
+                        <button id="btn-reset-all" class="ctrl-btn py-2.5 rounded-xl font-mono text-xs flex items-center justify-center gap-1.5 font-semibold">
+                            <i class="fa-solid fa-rotate-right text-slate-700"></i>
+                            <span>Clear Photos</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // DOM Elements
+            const videoEl = document.getElementById('webcam-video');
+            const studioCanvas = document.getElementById('studio-canvas');
+            const studioCtx = studioCanvas.getContext('2d');
+            const exportCanvas = document.getElementById('strip-export-canvas');
+            const exportCtx = exportCanvas.getContext('2d');
+            const previewImg = document.getElementById('strip-preview-img');
+
+            const cameraSelect = document.getElementById('camera-select');
+            const cameraErrorBanner = document.getElementById('camera-error-banner');
+            const cameraErrorMsg = document.getElementById('camera-error-msg');
+            const btnRetryCamera = document.getElementById('btn-retry-camera');
+            const btnUseDemo = document.getElementById('btn-use-demo');
+            const btnToggleDemo = document.getElementById('btn-toggle-demo');
+            const btnMirrorToggle = document.getElementById('btn-mirror-toggle');
+            const btnToggleSound = document.getElementById('btn-toggle-sound');
+            const soundIcon = document.getElementById('sound-icon');
+            const soundLabel = document.getElementById('sound-label');
+            const statusIndicator = document.getElementById('status-indicator');
+            const statusText = document.getElementById('status-text');
+
+            const countdownOverlay = document.getElementById('countdown-overlay');
+            const countdownText = document.getElementById('countdown-text');
+            const countdownFrameNum = document.getElementById('countdown-frame-num');
+            const cameraFlash = document.getElementById('camera-flash');
+
+            const activeFrameBadge = document.getElementById('active-frame-badge');
+            const btnActiveFrameNum = document.getElementById('btn-active-frame-num');
+            const framesPickerGrid = document.getElementById('frames-picker-grid');
+            const frameFileInput = document.getElementById('frame-file-input');
+            const facePropHint = document.getElementById('face-prop-hint');
+            const propScaleSlider = document.getElementById('prop-scale-slider');
+
+            const inputMainTitle = document.getElementById('input-main-title');
+            const inputDateStamp = document.getElementById('input-date-stamp');
+
+            const btnStartFullSession = document.getElementById('btn-start-full-session');
+            const btnSnapSingleFrame = document.getElementById('btn-snap-single-frame');
+            const btnDownloadPng = document.getElementById('btn-download-png');
+            const btnCopyImage = document.getElementById('btn-copy-image');
+            const btnResetAll = document.getElementById('btn-reset-all');
+            const dashCapturedCount = document.getElementById('dash-captured-count');
+
+            // App State
+            let currentFilter = 'natural';
+            let currentProp = 'none';
+            let propPos = { x: 320, y: 235 };
+            let propScale = 1;
+            let isDraggingProp = false;
+            let dragOffset = { x: 0, y: 0 };
+            let isMuted = false;
+            let isMirrored = true;
+            let useDemoMode = false;
+            let isCapturing = false;
+            let activeFrame = 1; // 1 to 6
+            let currentStream = null;
+            let studioAnimId = null;
+
+            const framesData = [null, null, null, null, null, null];
+
+            // Pre-generate subtle navy satin/linen texture
+            const grainCanvas = document.createElement('canvas');
+            grainCanvas.width = 160;
+            grainCanvas.height = 160;
+            const gCtx = grainCanvas.getContext('2d');
+            const gImg = gCtx.createImageData(160, 160);
+            for (let i = 0; i < gImg.data.length; i += 4) {
+                const n = Math.random();
+                if (n > 0.65) {
+                    gImg.data[i] = 140;
+                    gImg.data[i + 1] = 175;
+                    gImg.data[i + 2] = 240;
+                    gImg.data[i + 3] = Math.floor((n - 0.65) * 32);
+                } else {
+                    gImg.data[i] = 3;
+                    gImg.data[i + 1] = 8;
+                    gImg.data[i + 2] = 24;
+                    gImg.data[i + 3] = Math.floor((0.65 - n) * 28);
+                }
+            }
+            gCtx.putImageData(gImg, 0, 0);
+
+            // Web Audio Feedback
+            let audioCtx = null;
+            function initAudio() {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            function playBeep(freq = 580, dur = 0.12) {
+                if (isMuted) return;
+                try {
+                    initAudio();
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + dur);
+                } catch (e) {}
+            }
+            function playShutter() {
+                if (isMuted) return;
+                try {
+                    initAudio();
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(920, now);
+                    osc.frequency.exponentialRampToValueAtTime(170, now + 0.15);
+                    gain.gain.setValueAtTime(0.26, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                } catch (e) {}
+            }
+
+            function showToast(msg) {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = 'px-4 py-2.5 rounded-xl bg-white border border-amber-300 text-slate-900 font-mono text-xs font-semibold shadow-lg transition-opacity duration-300';
+                toast.textContent = `✨ ${msg}`;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.classList.add('opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }, 2500);
+            }
+
+            function updateDashboardStats() {
+                const count = framesData.filter(Boolean).length;
+                if (dashCapturedCount) dashCapturedCount.textContent = `${count} / 6`;
+            }
+
+            // WebRTC Camera Handler
+            function stopCurrentStream() {
+                if (currentStream) {
+                    currentStream.getTracks().forEach(t => t.stop());
+                    currentStream = null;
+                }
+                if (videoEl.srcObject) videoEl.srcObject = null;
+            }
+
+            async function populateCameraDevices() {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+                try {
+                    const devices = await navigator.mediaDevices.enumerateDevices();
+                    const videoDevices = devices.filter(d => d.kind === 'videoinput');
+                    cameraSelect.innerHTML = '';
+                    if (videoDevices.length > 0) {
+                        videoDevices.forEach((dev, idx) => {
+                            const opt = document.createElement('option');
+                            opt.value = dev.deviceId;
+                            opt.textContent = dev.label || `Camera ${idx + 1}`;
+                            cameraSelect.appendChild(opt);
+                        });
+                        cameraSelect.classList.remove('hidden');
+                    }
+                } catch (e) {}
+            }
+
+            async function initCamera(deviceId = null) {
+                stopCurrentStream();
+                cameraErrorBanner.classList.add('hidden');
+                useDemoMode = false;
+                statusIndicator.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping';
+                statusText.textContent = 'CONNECTING CAMERA...';
+
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    activateDemoFallback('WebRTC not supported in this browser.');
+                    return;
+                }
+
+                let stream = null;
+                try {
+                    const constraints = {
+                        video: deviceId ? { deviceId: { exact: deviceId } } : { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+                        audio: false
+                    };
+                    stream = await navigator.mediaDevices.getUserMedia(constraints);
+                } catch (e1) {
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                    } catch (e2) {
+                        activateDemoFallback('Camera permission blocked or unavailable. Scenic Demo mode enabled.');
+                        return;
+                    }
+                }
+
+                try {
+                    currentStream = stream;
+                    videoEl.srcObject = stream;
+                    videoEl.setAttribute('playsinline', '');
+                    videoEl.setAttribute('webkit-playsinline', '');
+                    videoEl.muted = true;
+                    await videoEl.play().catch(() => {});
+
+                    statusIndicator.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
+                    statusText.textContent = 'WEBCAM FEED LIVE';
+                    document.getElementById('demo-toggle-text').textContent = 'SWITCH TO DEMO FEED';
+                    await populateCameraDevices();
+                    if (deviceId) cameraSelect.value = deviceId;
+                    startStudioLoop();
+                } catch (e) {
+                    activateDemoFallback('Stream error. Scenic Demo mode enabled.');
+                }
+            }
+
+            function activateDemoFallback(msg) {
+                useDemoMode = true;
+                statusIndicator.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 animate-bounce';
+                statusText.textContent = 'DEMO FEED ACTIVE';
+                cameraErrorMsg.textContent = `⚠️ ${msg}`;
+                cameraErrorBanner.classList.remove('hidden');
+                document.getElementById('demo-toggle-text').textContent = 'SWITCH TO WEBCAM';
+                startStudioLoop();
+            }
+
+            // Camera Film & Tone Filters
+            function applyFilter(ctx, w, h, type) {
+                if (type === 'natural') return;
+                const img = ctx.getImageData(0, 0, w, h);
+                const d = img.data;
+
+                for (let i = 0; i < d.length; i += 4) {
+                    const r = d[i], g = d[i + 1], b = d[i + 2];
+                    if (type === 'golden-glow') {
+                        d[i] = Math.min(255, r * 1.16 + 14);
+                        d[i + 1] = Math.min(255, g * 1.07 + 8);
+                        d[i + 2] = Math.max(0, b * 0.84);
+                    } else if (type === 'soft-glam') {
+                        d[i] = Math.min(255, r * 1.08 + 12);
+                        d[i + 1] = Math.min(255, g * 1.04 + 10);
+                        d[i + 2] = Math.min(255, b * 1.08 + 14);
+                    } else if (type === 'royal-cool') {
+                        d[i] = Math.max(0, r * 0.92);
+                        d[i + 1] = Math.min(255, g * 1.02 + 4);
+                        d[i + 2] = Math.min(255, b * 1.18 + 14);
+                    } else if (type === 'vintage-film') {
+                        d[i] = Math.min(255, r * 1.12 + 12);
+                        d[i + 1] = Math.min(255, g * 1.03 + 6);
+                        d[i + 2] = Math.max(0, b * 0.8 + 8);
+                    } else if (type === 'noir') {
+                        const lum = r * 0.299 + g * 0.587 + b * 0.114;
+                        const c = Math.max(0, Math.min(255, (lum - 128) * 1.32 + 128));
+                        d[i] = d[i + 1] = d[i + 2] = c;
+                    }
+                }
+                ctx.putImageData(img, 0, 0);
+            }
+
+            // Interactive Face Accessories Renderer (Glasses, Aviators, Cat Ears, Tiara, Blush, Star Clips)
+            function drawFaceAccessory(ctx, propType, x, y, scale) {
+                if (!propType || propType === 'none') return;
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(scale, scale);
+
+                const drawGlassesFrame = (lensColor, rimColor, isAviator = false) => {
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(2, 6, 23, 0.35)';
+                    ctx.shadowBlur = 6;
+                    ctx.shadowOffsetY = 2;
+
+                    const w = isAviator ? 54 : 50;
+                    const h = isAviator ? 36 : 34;
+                    const gap = 14;
+
+                    // Bridge
+                    ctx.strokeStyle = rimColor;
+                    ctx.lineWidth = isAviator ? 3.2 : 3.6;
+                    ctx.beginPath();
+                    ctx.moveTo(-gap, -4);
+                    ctx.quadraticCurveTo(0, -11, gap, -4);
+                    ctx.stroke();
+
+                    if (isAviator) {
+                        // Top brow bar
+                        ctx.lineWidth = 2.6;
+                        ctx.beginPath();
+                        ctx.moveTo(-gap - w, -12);
+                        ctx.lineTo(gap + w, -12);
+                        ctx.stroke();
+                    }
+
+                    // Left & Right Lenses
+                    [-1, 1].forEach((side) => {
+                        const lx = side * (gap + w / 2);
+                        ctx.save();
+                        ctx.translate(lx, 2);
+
+                        ctx.fillStyle = lensColor;
+                        ctx.strokeStyle = rimColor;
+                        ctx.lineWidth = isAviator ? 3 : 4;
+
+                        ctx.beginPath();
+                        if (isAviator) {
+                            ctx.moveTo(-w / 2, -13);
+                            ctx.lineTo(w / 2, -13);
+                            ctx.quadraticCurveTo(w / 2 + 3, 14, -w / 2 + 10, 17);
+                            ctx.quadraticCurveTo(-w / 2 - 2, 12, -w / 2, -13);
+                        } else {
+                            ctx.roundRect(-w / 2, -h / 2, w, h, 9);
+                        }
+                        ctx.fill();
+                        ctx.stroke();
+
+                        // Diagonal reflection sheen
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(-w * 0.25, -h * 0.28);
+                        ctx.lineTo(-w * 0.02, h * 0.25);
+                        ctx.stroke();
+
+                        ctx.restore();
+                    });
+
+                    // Outer temple arms
+                    ctx.strokeStyle = rimColor;
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(-gap - w, -3);
+                    ctx.lineTo(-gap - w - 18, -8);
+                    ctx.moveTo(gap + w, -3);
+                    ctx.lineTo(gap + w + 18, -8);
+                    ctx.stroke();
+
+                    ctx.restore();
+                };
+
+                const drawRosyBlush = () => {
+                    ctx.save();
+                    [-68, 68].forEach((bx) => {
+                        const grad = ctx.createRadialGradient(bx, 24, 2, bx, 24, 24);
+                        grad.addColorStop(0, 'rgba(251, 113, 133, 0.58)');
+                        grad.addColorStop(0.6, 'rgba(244, 114, 182, 0.28)');
+                        grad.addColorStop(1, 'rgba(244, 114, 182, 0)');
+                        ctx.fillStyle = grad;
+                        ctx.beginPath();
+                        ctx.ellipse(bx, 24, 24, 13, 0, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Cute highlight dots on cheeks
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+                        ctx.beginPath();
+                        ctx.arc(bx - 5, 21, 2, 0, Math.PI * 2);
+                        ctx.arc(bx + 4, 25, 1.4, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                    ctx.restore();
+                };
+
+                if (propType === 'glasses') {
+                    drawGlassesFrame('rgba(224, 242, 254, 0.22)', '#0f172a', false);
+                } else if (propType === 'aviators') {
+                    drawGlassesFrame('rgba(253, 224, 71, 0.18)', '#d4af37', true);
+                } else if (propType === 'cat-ears') {
+                    [-1, 1].forEach((side) => {
+                        ctx.save();
+                        ctx.translate(side * 56, -42);
+                        ctx.rotate(side * 0.24);
+                        ctx.shadowColor = 'rgba(2, 6, 23, 0.45)';
+                        ctx.shadowBlur = 8;
+
+                        ctx.fillStyle = '#0f172a';
+                        ctx.strokeStyle = '#f5d061';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(-22, 16);
+                        ctx.lineTo(0, -28);
+                        ctx.lineTo(22, 16);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#f9a8d4';
+                        ctx.beginPath();
+                        ctx.moveTo(-12, 12);
+                        ctx.lineTo(0, -14);
+                        ctx.lineTo(12, 12);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.restore();
+                    });
+                } else if (propType === 'tiara') {
+                    ctx.save();
+                    ctx.translate(0, -48);
+                    ctx.shadowColor = 'rgba(245, 208, 97, 0.65)';
+                    ctx.shadowBlur = 10;
+
+                    const tiaraGrad = ctx.createLinearGradient(-45, -24, 45, 6);
+                    tiaraGrad.addColorStop(0, '#fde68a');
+                    tiaraGrad.addColorStop(0.5, '#f5d061');
+                    tiaraGrad.addColorStop(1, '#b48318');
+
+                    ctx.fillStyle = tiaraGrad;
+                    ctx.strokeStyle = '#fef3c7';
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath();
+                    ctx.moveTo(-44, 6);
+                    ctx.lineTo(-48, -14);
+                    ctx.lineTo(-24, -2);
+                    ctx.lineTo(-12, -22);
+                    ctx.lineTo(0, -6);
+                    ctx.lineTo(12, -24);
+                    ctx.lineTo(24, -2);
+                    ctx.lineTo(48, -14);
+                    ctx.lineTo(44, 6);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Gem accents
+                    ctx.fillStyle = '#38bdf8';
+                    [-24, 0, 24].forEach((gx) => {
+                        ctx.beginPath();
+                        ctx.arc(gx, -1, 3.2, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                    ctx.restore();
+                } else if (propType === 'blush') {
+                    drawRosyBlush();
+                } else if (propType === 'hairpins') {
+                    [-1, 1].forEach((side) => {
+                        ctx.save();
+                        ctx.translate(side * 66, -26);
+                        ctx.rotate(side * -0.28);
+                        ctx.fillStyle = '#f5d061';
+                        ctx.strokeStyle = '#92400e';
+                        ctx.lineWidth = 1.4;
+                        ctx.beginPath();
+                        for (let i = 0; i < 10; i++) {
+                            const rad = i % 2 === 0 ? 15 : 6.5;
+                            const ang = (i * Math.PI) / 5 - Math.PI / 2;
+                            const px = Math.cos(ang) * rad;
+                            const py = Math.sin(ang) * rad;
+                            if (i === 0) ctx.moveTo(px, py);
+                            else ctx.lineTo(px, py);
+                        }
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                        ctx.restore();
+                    });
+                } else if (propType === 'glasses-blush') {
+                    drawRosyBlush();
+                    drawGlassesFrame('rgba(254, 249, 195, 0.2)', '#1e293b', false);
+                }
+
+                ctx.restore();
+            }
+
+            // Pointer Dragging on Live Canvas for Face Accessories
+            function getCanvasCoords(e) {
+                const rect = studioCanvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: ((clientX - rect.left) / rect.width) * studioCanvas.width,
+                    y: ((clientY - rect.top) / rect.height) * studioCanvas.height
+                };
+            }
+
+            function handlePropPointerDown(e) {
+                if (currentProp === 'none') return;
+                const pt = getCanvasCoords(e);
+                const dist = Math.hypot(pt.x - propPos.x, pt.y - propPos.y);
+                if (dist <= 115 * propScale) {
+                    isDraggingProp = true;
+                    dragOffset = { x: pt.x - propPos.x, y: pt.y - propPos.y };
+                    e.preventDefault();
+                }
+            }
+
+            function handlePropPointerMove(e) {
+                if (!isDraggingProp) return;
+                const pt = getCanvasCoords(e);
+                propPos.x = Math.max(40, Math.min(studioCanvas.width - 40, pt.x - dragOffset.x));
+                propPos.y = Math.max(40, Math.min(studioCanvas.height - 40, pt.y - dragOffset.y));
+                e.preventDefault();
+            }
+
+            function handlePropPointerUp() {
+                isDraggingProp = false;
+            }
+
+            studioCanvas.addEventListener('mousedown', handlePropPointerDown);
+            window.addEventListener('mousemove', handlePropPointerMove);
+            window.addEventListener('mouseup', handlePropPointerUp);
+            studioCanvas.addEventListener('touchstart', handlePropPointerDown, { passive: false });
+            window.addEventListener('touchmove', handlePropPointerMove, { passive: false });
+            window.addEventListener('touchend', handlePropPointerUp);
+
+            // Live Viewfinder Render Loop
+            function startStudioLoop() {
+                if (studioAnimId) cancelAnimationFrame(studioAnimId);
+                studioCanvas.width = 640;
+                studioCanvas.height = 480;
+
+                let t = 0;
+                function loop() {
+                    t += 0.04;
+                    const ready = !useDemoMode && videoEl.readyState >= 2 && videoEl.videoWidth > 0;
+
+                    if (useDemoMode || !ready) {
+                        const skyGrad = studioCtx.createLinearGradient(0, 0, 0, 340);
+                        skyGrad.addColorStop(0, '#bae6fd');
+                        skyGrad.addColorStop(1, '#f0f9ff');
+                        studioCtx.fillStyle = skyGrad;
+                        studioCtx.fillRect(0, 0, 640, 480);
+
+                        studioCtx.fillStyle = '#ffffff';
+                        const cx = (210 + t * 14) % 740 - 60;
+                        studioCtx.beginPath();
+                        studioCtx.arc(cx, 100, 26, 0, Math.PI * 2);
+                        studioCtx.arc(cx + 28, 94, 34, 0, Math.PI * 2);
+                        studioCtx.arc(cx + 58, 102, 22, 0, Math.PI * 2);
+                        studioCtx.fill();
+
+                        studioCtx.fillStyle = '#bef264';
+                        studioCtx.beginPath();
+                        studioCtx.moveTo(0, 330);
+                        studioCtx.quadraticCurveTo(220, 270, 440, 335);
+                        studioCtx.quadraticCurveTo(560, 365, 640, 310);
+                        studioCtx.lineTo(640, 480);
+                        studioCtx.lineTo(0, 480);
+                        studioCtx.fill();
+
+                        studioCtx.fillStyle = '#73980c';
+                        studioCtx.beginPath();
+                        studioCtx.moveTo(0, 310);
+                        studioCtx.quadraticCurveTo(150, 390, 320, 340);
+                        studioCtx.quadraticCurveTo(490, 300, 640, 345);
+                        studioCtx.lineTo(640, 480);
+                        studioCtx.lineTo(0, 480);
+                        studioCtx.fill();
+
+                        studioCtx.fillStyle = '#0b1742';
+                        studioCtx.font = '700 18px "Cinzel", serif';
+                        studioCtx.textAlign = 'center';
+                        studioCtx.fillText('WORK IMMERSION • DEMO FEED', 320, 175);
+                    } else {
+                        studioCtx.save();
+                        if (isMirrored) {
+                            studioCtx.translate(640, 0);
+                            studioCtx.scale(-1, 1);
+                        }
+                        studioCtx.drawImage(videoEl, 0, 0, 640, 480);
+                        studioCtx.restore();
+                    }
+
+                    applyFilter(studioCtx, 640, 480, currentFilter);
+                    drawFaceAccessory(studioCtx, currentProp, propPos.x, propPos.y, propScale);
+                    studioAnimId = requestAnimationFrame(loop);
+                }
+                loop();
+            }
+
+            // 6-Slot Picker UI
+            function renderFramesPickerUI() {
+                framesPickerGrid.innerHTML = '';
+                for (let i = 1; i <= 6; i++) {
+                    const div = document.createElement('div');
+                    const isSel = activeFrame === i;
+                    const photo = framesData[i - 1];
+
+                    div.className = `relative aspect-[4/3] rounded-xl border-2 flex flex-col items-center justify-center cursor-pointer overflow-hidden transition-all ${
+                        isSel ? 'border-royal-800 ring-4 ring-royal-800/15 bg-slate-900' : 'border-slate-300 bg-slate-100 hover:border-slate-400'
+                    }`;
+
+                    if (photo) {
+                        div.innerHTML = `
+                            <img src="${photo.toDataURL()}" class="w-full h-full object-cover">
+                            <span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-royal-900 text-amber-300 font-bold text-[10px] flex items-center justify-center border border-amber-300">${i}</span>
+                            <div class="absolute inset-0 bg-royal-950/55 opacity-0 hover:opacity-100 flex items-center justify-center gap-1.5 transition-opacity">
+                                <button class="w-6 h-6 rounded-full bg-royal-800 text-amber-300 text-[10px] flex items-center justify-center font-bold" title="Select Slot"><i class="fa-solid fa-camera"></i></button>
+                                <button class="w-6 h-6 rounded-full bg-white text-slate-900 text-[10px] flex items-center justify-center font-bold btn-upload-slot" title="Upload Photo"><i class="fa-solid fa-upload"></i></button>
+                            </div>
+                        `;
+                    } else {
+                        div.innerHTML = `
+                            <span class="w-5 h-5 rounded-full bg-blue-100 text-royal-900 font-bold text-[10px] flex items-center justify-center mb-1 border border-blue-300">${i}</span>
+                            <span class="font-mono text-[9px] text-slate-600 font-medium">Slot ${i}</span>
+                            <button class="mt-0.5 px-1.5 py-0.5 rounded bg-white hover:bg-slate-200 border border-slate-300 font-mono text-[8px] text-slate-700 btn-upload-slot">Upload</button>
+                        `;
+                    }
+
+                    div.addEventListener('click', (e) => {
+                        if (e.target.closest('.btn-upload-slot')) {
+                            frameFileInput.setAttribute('data-slot', i);
+                            frameFileInput.click();
+                            return;
+                        }
+                        activeFrame = i;
+                        renderFramesPickerUI();
+                        playBeep(680, 0.08);
+                    });
+
+                    framesPickerGrid.appendChild(div);
+                }
+                activeFrameBadge.textContent = activeFrame;
+                btnActiveFrameNum.textContent = activeFrame;
+                updateDashboardStats();
+            }
+
+            frameFileInput.addEventListener('change', (e) => {
+                const slot = parseInt(frameFileInput.getAttribute('data-slot') || activeFrame);
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const c = document.createElement('canvas');
+                        c.width = 640; c.height = 480;
+                        const ctx = c.getContext('2d');
+                        const scale = Math.max(640 / img.width, 480 / img.height);
+                        const sw = img.width * scale;
+                        const sh = img.height * scale;
+                        ctx.drawImage(img, (640 - sw) / 2, (480 - sh) / 2, sw, sh);
+                        framesData[slot - 1] = c;
+                        renderFramesPickerUI();
+                        renderPhotostrip();
+                        showToast(`Uploaded to Slot ${slot}!`);
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+                frameFileInput.value = '';
+            });
+
+            function snapViewfinder() {
+                const c = document.createElement('canvas');
+                c.width = 640; c.height = 480;
+                c.getContext('2d').drawImage(studioCanvas, 0, 0, 640, 480);
+                return c;
+            }
+
+            function runCountdown(sec, slotNum) {
+                return new Promise((resolve) => {
+                    countdownFrameNum.textContent = slotNum;
+                    countdownOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                    let count = sec;
+                    countdownText.textContent = count;
+                    playBeep(520, 0.12);
+
+                    const timer = setInterval(() => {
+                        count--;
+                        if (count > 0) {
+                            countdownText.textContent = count;
+                            playBeep(520 + (3 - count) * 140, 0.12);
+                        } else {
+                            clearInterval(timer);
+                            countdownOverlay.classList.add('opacity-0', 'pointer-events-none');
+                            resolve();
+                        }
+                    }, 850);
+                });
+            }
+
+            function triggerFlash() {
+                playShutter();
+                cameraFlash.classList.add('flash-active');
+                setTimeout(() => cameraFlash.classList.remove('flash-active'), 450);
+            }
+
+            btnSnapSingleFrame.addEventListener('click', async () => {
+                if (isCapturing) return;
+                isCapturing = true;
+                await runCountdown(3, activeFrame);
+                triggerFlash();
+                framesData[activeFrame - 1] = snapViewfinder();
+                renderFramesPickerUI();
+                renderPhotostrip();
+                if (activeFrame < 6) activeFrame++;
+                renderFramesPickerUI();
+                isCapturing = false;
+                showToast('Photo captured!');
+            });
+
+            btnStartFullSession.addEventListener('click', async () => {
+                if (isCapturing) return;
+                isCapturing = true;
+                btnStartFullSession.disabled = true;
+                btnStartFullSession.classList.add('opacity-50');
+
+                for (let s = 1; s <= 6; s++) {
+                    activeFrame = s;
+                    renderFramesPickerUI();
+                    await runCountdown(3, s);
+                    triggerFlash();
+                    framesData[s - 1] = snapViewfinder();
+                    renderFramesPickerUI();
+                    renderPhotostrip();
+                }
+
+                isCapturing = false;
+                btnStartFullSession.disabled = false;
+                btnStartFullSession.classList.remove('opacity-50');
+                showToast('All 6 Work Immersion photos captured!');
+            });
+
+            // Filter & Prop Listeners
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    e.currentTarget.classList.add('active');
+                    currentFilter = e.currentTarget.getAttribute('data-filter');
+                    playBeep(640, 0.08);
+                });
+            });
+
+            document.querySelectorAll('.prop-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.prop-btn').forEach(b => b.classList.remove('active'));
+                    e.currentTarget.classList.add('active');
+                    currentProp = e.currentTarget.getAttribute('data-prop');
+                    facePropHint.classList.toggle('hidden', currentProp === 'none');
+                    studioCanvas.style.cursor = currentProp === 'none' ? 'default' : 'grab';
+                    playBeep(720, 0.08);
+                });
+            });
+
+            propScaleSlider.addEventListener('input', (e) => {
+                propScale = parseFloat(e.target.value) || 1;
+            });
+
+            [inputMainTitle, inputDateStamp].forEach(el => {
+                el.addEventListener('input', renderPhotostrip);
+            });
+
+            btnMirrorToggle.addEventListener('click', () => { isMirrored = !isMirrored; showToast(`Mirror: ${isMirrored ? 'ON' : 'OFF'}`); });
+            btnToggleSound.addEventListener('click', () => {
+                isMuted = !isMuted;
+                soundIcon.className = isMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+                soundLabel.textContent = isMuted ? 'MUTED' : 'SFX ON';
+            });
+            btnToggleDemo.addEventListener('click', () => {
+                if (useDemoMode) initCamera(cameraSelect.value || null);
+                else activateDemoFallback('Demo mode toggled manually.');
+            });
+            cameraSelect.addEventListener('change', (e) => { if (e.target.value) initCamera(e.target.value); });
+            btnRetryCamera.addEventListener('click', () => initCamera(cameraSelect.value || null));
+            btnUseDemo.addEventListener('click', () => { cameraErrorBanner.classList.add('hidden'); useDemoMode = true; });
+
+
+            // ==================== NAVY BLUE & CHAMPAGNE GOLD SUITED ELEMENTS (1.9 x 3.3) ====================
+
+            // 1. Double-Line Champagne Gold Architectural Border with Art-Deco Corner Brackets
+            function drawNavyGoldBorder(ctx, W, H) {
+                ctx.save();
+                const goldGrad = ctx.createLinearGradient(0, 0, W, H);
+                goldGrad.addColorStop(0, '#fef3c7');
+                goldGrad.addColorStop(0.3, '#d4af37');
+                goldGrad.addColorStop(0.65, '#f5d061');
+                goldGrad.addColorStop(1, '#9a7215');
+
+                ctx.strokeStyle = goldGrad;
+                ctx.lineWidth = 1.6;
+                ctx.strokeRect(14, 14, W - 28, H - 28);
+
+                ctx.lineWidth = 0.85;
+                ctx.strokeStyle = 'rgba(245, 208, 97, 0.55)';
+                ctx.strokeRect(19, 19, W - 38, H - 38);
+
+                // Art-deco corner L-brackets & diamond finials
+                const corners = [
+                    [14, 14, 1, 1],
+                    [W - 14, 14, -1, 1],
+                    [14, H - 14, 1, -1],
+                    [W - 14, H - 14, -1, -1]
+                ];
+                ctx.strokeStyle = '#fde68a';
+                ctx.fillStyle = '#fde68a';
+                ctx.lineWidth = 2.2;
+                corners.forEach(([cx, cy, sx, sy]) => {
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy + sy * 28);
+                    ctx.lineTo(cx, cy);
+                    ctx.lineTo(cx + sx * 28, cy);
+                    ctx.stroke();
+
+                    // Tiny diamond accent at inner corner
+                    const dx = cx + sx * 10;
+                    const dy = cy + sy * 10;
+                    ctx.beginPath();
+                    ctx.moveTo(dx, dy - 3.5);
+                    ctx.lineTo(dx + 3.5, dy);
+                    ctx.lineTo(dx, dy + 3.5);
+                    ctx.lineTo(dx - 3.5, dy);
+                    ctx.closePath();
+                    ctx.fill();
+                });
+                ctx.restore();
+            }
+
+            // 2. Delicate Gold Botanical Laurel Sprig (Top-Left & Bottom-Right Symmetry)
+            function drawBotanicalSprig(ctx, x, y, angle, scale = 1) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.scale(scale, scale);
+
+                const leafGrad = ctx.createLinearGradient(0, -60, 40, 60);
+                leafGrad.addColorStop(0, '#fef3c7');
+                leafGrad.addColorStop(0.5, '#d4af37');
+                leafGrad.addColorStop(1, '#8c6210');
+
+                ctx.strokeStyle = '#f5d061';
+                ctx.fillStyle = leafGrad;
+                ctx.lineWidth = 1.6;
+                ctx.lineCap = 'round';
+
+                // Curved stem
+                ctx.beginPath();
+                ctx.moveTo(0, 58);
+                ctx.quadraticCurveTo(-8, 0, 12, -58);
+                ctx.stroke();
+
+                // Paired slender olive/eucalyptus leaves
+                const nodes = [
+                    [1, 38, -0.65, 16], [1, 32, 0.55, 16],
+                    [-2, 16, -0.7, 19], [-2, 10, 0.5, 19],
+                    [-1, -8, -0.65, 18], [0, -14, 0.48, 18],
+                    [4, -32, -0.55, 15], [6, -37, 0.42, 15]
+                ];
+                nodes.forEach(([lx, ly, ang, len]) => {
+                    ctx.save();
+                    ctx.translate(lx, ly);
+                    ctx.rotate(ang);
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.quadraticCurveTo(len * 0.5, -len * 0.34, len, 0);
+                    ctx.quadraticCurveTo(len * 0.5, len * 0.34, 0, 0);
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                // Tip bud
+                ctx.save();
+                ctx.translate(12, -58);
+                ctx.rotate(-0.15);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(7, -4, 14, 0);
+                ctx.quadraticCurveTo(7, 4, 0, 0);
+                ctx.fill();
+                ctx.restore();
+
+                ctx.restore();
+            }
+
+            // 3. Navy & Gold Embossed Wax Seal Stamp (Center Bridge of 6-Photo Grid)
+            function drawNavyGoldWaxSeal(ctx, cx, cy, radius = 34) {
+                ctx.save();
+                ctx.translate(cx, cy);
+
+                ctx.shadowColor = 'rgba(2, 6, 23, 0.72)';
+                ctx.shadowBlur = 14;
+                ctx.shadowOffsetY = 5;
+
+                // Organic scalloped wax rim
+                const waxGrad = ctx.createRadialGradient(-8, -8, 4, 0, 0, radius);
+                waxGrad.addColorStop(0, '#1e3a8a');
+                waxGrad.addColorStop(0.55, '#0f2352');
+                waxGrad.addColorStop(1, '#050d24');
+
+                ctx.fillStyle = waxGrad;
+                ctx.beginPath();
+                const lobes = 16;
+                for (let i = 0; i <= lobes * 4; i++) {
+                    const a = (i / (lobes * 4)) * Math.PI * 2;
+                    const r = radius + Math.sin(a * lobes) * 1.9 + Math.cos(a * 5) * 1.2;
+                    const px = Math.cos(a) * r;
+                    const py = Math.sin(a) * r;
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.shadowColor = 'transparent';
+
+                // Gold metallic rim & inner stamped ring
+                ctx.strokeStyle = '#f5d061';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.arc(0, 0, radius - 6, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.strokeStyle = 'rgba(254, 243, 199, 0.55)';
+                ctx.lineWidth = 0.9;
+                ctx.beginPath();
+                ctx.arc(0, 0, radius - 9.5, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Stamped gold "WI" monogram & tiny crown/star
+                ctx.fillStyle = '#fde68a';
+                ctx.font = '700 17px "Cinzel", serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('WI', 0, 2);
+
+                // Tiny 4-point star above monogram
+                ctx.beginPath();
+                ctx.moveTo(0, -15); ctx.lineTo(1.8, -11.8);
+                ctx.lineTo(5, -10); ctx.lineTo(1.8, -8.2);
+                ctx.lineTo(0, -5); ctx.lineTo(-1.8, -8.2);
+                ctx.lineTo(-5, -10); ctx.lineTo(-1.8, -11.8);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            // 4. Navy Satin Silk Ribbon Bow with Gold Edge Trim (Bottom-Right Corner)
+            function drawNavySatinBow(ctx, cx, cy, scale = 1) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(-0.18);
+                ctx.scale(scale, scale);
+
+                ctx.shadowColor = 'rgba(2, 6, 23, 0.65)';
+                ctx.shadowBlur = 12;
+                ctx.shadowOffsetY = 4;
+
+                const satinGrad = ctx.createLinearGradient(-45, -25, 45, 45);
+                satinGrad.addColorStop(0, '#1e3a8a');
+                satinGrad.addColorStop(0.45, '#0f2557');
+                satinGrad.addColorStop(0.75, '#26499e');
+                satinGrad.addColorStop(1, '#07122b');
+
+                ctx.fillStyle = satinGrad;
+                ctx.strokeStyle = '#e5be53';
+                ctx.lineWidth = 1.4;
+
+                // Left tail
+                ctx.beginPath();
+                ctx.moveTo(-4, 5);
+                ctx.quadraticCurveTo(-22, 36, -32, 66);
+                ctx.lineTo(-21, 58);
+                ctx.lineTo(-13, 69);
+                ctx.quadraticCurveTo(-8, 34, 0, 9);
+                ctx.closePath();
+                ctx.fill(); ctx.stroke();
+
+                // Right tail
+                ctx.beginPath();
+                ctx.moveTo(4, 5);
+                ctx.quadraticCurveTo(22, 36, 32, 66);
+                ctx.lineTo(21, 58);
+                ctx.lineTo(13, 69);
+                ctx.quadraticCurveTo(8, 34, 0, 9);
+                ctx.closePath();
+                ctx.fill(); ctx.stroke();
+
+                // Left loop
+                ctx.beginPath();
+                ctx.moveTo(-3, 0);
+                ctx.bezierCurveTo(-44, -32, -56, 18, -4, 8);
+                ctx.closePath();
+                ctx.fill(); ctx.stroke();
+
+                // Right loop
+                ctx.beginPath();
+                ctx.moveTo(3, 0);
+                ctx.bezierCurveTo(44, -32, 56, 18, 4, 8);
+                ctx.closePath();
+                ctx.fill(); ctx.stroke();
+
+                // Center knot
+                ctx.beginPath();
+                ctx.roundRect(-7.5, -7.5, 15, 18, 4.5);
+                ctx.fill(); ctx.stroke();
+
+                ctx.restore();
+            }
+
+            // 5. Celestial 4-Point Starburst Sparkle
+            function drawStarSparkle(ctx, x, y, r) {
+                ctx.save();
+                ctx.fillStyle = '#fef3c7';
+                ctx.shadowColor = 'rgba(253, 224, 71, 0.85)';
+                ctx.shadowBlur = 8;
+                ctx.beginPath();
+                ctx.moveTo(x, y - r);
+                ctx.lineTo(x + r * 0.22, y - r * 0.22);
+                ctx.lineTo(x + r, y);
+                ctx.lineTo(x + r * 0.22, y + r * 0.22);
+                ctx.lineTo(x, y + r);
+                ctx.lineTo(x - r * 0.22, y + r * 0.22);
+                ctx.lineTo(x - r, y);
+                ctx.lineTo(x - r * 0.22, y - r * 0.22);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Individual Photo Slot Renderer with Crisp Champagne Gold Hairline Frame
+            function drawPhotoSlot(ctx, index, x, y, w, h) {
+                const photo = framesData[index];
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(x, y, w, h);
+                ctx.clip();
+
+                if (photo) {
+                    const scale = Math.max(w / photo.width, h / photo.height);
+                    const dw = photo.width * scale;
+                    const dh = photo.height * scale;
+                    ctx.drawImage(photo, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+                } else {
+                    // Subtle navy & silver slot placeholder tailored for 6-pic strip
+                    const slotBg = ctx.createLinearGradient(x, y, x + w, y + h);
+                    slotBg.addColorStop(0, '#132852');
+                    slotBg.addColorStop(1, '#0b1836');
+                    ctx.fillStyle = slotBg;
+                    ctx.fillRect(x, y, w, h);
+
+                    ctx.strokeStyle = 'rgba(245, 208, 97, 0.22)';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(x + 8, y + 8, w - 16, h - 16);
+
+                    ctx.fillStyle = 'rgba(254, 243, 199, 0.65)';
+                    ctx.font = '600 13px "Cinzel", serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(`PHOTO 0${index + 1}`, x + w / 2, y + h / 2);
+                }
+                ctx.restore();
+
+                // Crisp champagne gold border around each of the 6 photos
+                ctx.save();
+                ctx.strokeStyle = 'rgba(245, 208, 97, 0.72)';
+                ctx.lineWidth = 1.4;
+                ctx.strokeRect(x, y, w, h);
+                ctx.restore();
+            }
+
+            // ==================== MAIN NAVY BLUE WORK IMMERSION STRIP (1.9 x 3.3 = 570 x 990) ====================
+            function renderPhotostrip() {
+                // Exact 1.9 width x 3.3 height proportional aspect ratio (570 x 990 px)
+                const W = 570;
+                const H = 990;
+                exportCanvas.width = W;
+                exportCanvas.height = H;
+                const ctx = exportCtx;
+
+                ctx.clearRect(0, 0, W, H);
+
+                // 1. Rich Navy Blue Background with Subtle Velvet Satin Depth
+                const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.42, 40, W * 0.5, H * 0.5, H * 0.78);
+                bgGrad.addColorStop(0, '#142b5c');
+                bgGrad.addColorStop(0.55, '#0b1938');
+                bgGrad.addColorStop(1, '#050c1f');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, W, H);
+
+                const pat = ctx.createPattern(grainCanvas, 'repeat');
+                ctx.fillStyle = pat;
+                ctx.fillRect(0, 0, W, H);
+
+                // 2. Double-Line Champagne Gold Frame & Corner Brackets
+                drawNavyGoldBorder(ctx, W, H);
+
+                // 3. Balanced 2x3 Photo Grid (6 Photos Perfectly Fitted to 1.9 x 3.3 Ratio)
+                const leftX = 32;
+                const rightX = 304;
+                const slotW = 234;
+                const slotH = 172;
+                const rowYs = [52, 248, 444];
+
+                const coords = [
+                    [leftX, rowYs[0]],  [rightX, rowYs[0]],
+                    [leftX, rowYs[1]],  [rightX, rowYs[1]],
+                    [leftX, rowYs[2]],  [rightX, rowYs[2]]
+                ];
+                coords.forEach(([sx, sy], idx) => drawPhotoSlot(ctx, idx, sx, sy, slotW, slotH));
+
+                // 4. Cohesive Navy & Gold Decorative Elements Suited for the 6-Pic Layout
+                // Top-left & bottom-left delicate botanical sprigs
+                drawBotanicalSprig(ctx, 34, 54, -0.55, 0.75);
+                drawBotanicalSprig(ctx, 56, 865, -0.35, 0.92);
+
+                // Center embossed Navy & Gold "WI" Wax Seal bridging the middle photo grid
+                drawNavyGoldWaxSeal(ctx, W * 0.5, 334, 31);
+
+                // Bottom-right Navy Satin Silk Ribbon Bow with Gold Trim
+                drawNavySatinBow(ctx, 496, 875, 0.92);
+
+                // Celestial gold sparkles
+                drawStarSparkle(ctx, 526, 42, 9);
+                drawStarSparkle(ctx, 44, 650, 8);
+                drawStarSparkle(ctx, 522, 660, 10);
+                drawStarSparkle(ctx, 118, 720, 6);
+                drawStarSparkle(ctx, 454, 730, 6);
+
+                // 5. Amoresa-Style Luxury Calligraphy Title ("Work Immersion")
+                const titleVal = (inputMainTitle.value || 'Work Immersion').trim();
+                ctx.save();
+                // Great Vibes + Alex Brush delivers flowing Amoresa-style wedding/editorial calligraphy
+                ctx.font = '400 84px "Great Vibes", "Alex Brush", cursive';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                // Warm champagne-gold outer luminescence
+                ctx.shadowColor = 'rgba(245, 208, 97, 0.75)';
+                ctx.shadowBlur = 16;
+                ctx.fillStyle = '#fef9c3';
+                ctx.fillText(titleVal, W * 0.5, 718);
+
+                // Fine gold metallic stroke for crisp calligraphic hairlines
+                ctx.shadowBlur = 0;
+                ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+                ctx.lineWidth = 0.9;
+                ctx.strokeText(titleVal, W * 0.5, 718);
+                ctx.restore();
+
+                // 6. Ornamental Gold Divider Flourish & Date Stamp
+                const dateVal = (inputDateStamp.value || '12.09.2026').trim();
+                ctx.save();
+                const divY = 788;
+                ctx.strokeStyle = 'rgba(245, 208, 97, 0.65)';
+                ctx.lineWidth = 1.2;
+
+                // Left & right tapered hairline rules flanking the date
+                ctx.beginPath();
+                ctx.moveTo(115, divY);
+                ctx.lineTo(W * 0.5 - 88, divY);
+                ctx.moveTo(W * 0.5 + 88, divY);
+                ctx.lineTo(W - 115, divY);
+                ctx.stroke();
+
+                // Date text in clean editorial serif/mono
+                ctx.fillStyle = '#fde68a';
+                ctx.font = '700 17px "Cinzel", serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(dateVal, W * 0.5, divY);
+
+                // Bottom subtle keepsake footer
+                ctx.fillStyle = 'rgba(254, 243, 199, 0.55)';
+                ctx.font = '600 10px "Space Mono", monospace';
+                ctx.fillText('MEMORIES', W * 0.5, 938);
+                ctx.restore();
+
+                previewImg.src = exportCanvas.toDataURL('image/png');
+            }
+
+            // Export & Reset Handlers
+            btnDownloadPng.addEventListener('click', () => {
+                renderPhotostrip();
+                playBeep(880, 0.14);
+                const link = document.createElement('a');
+                link.download = `Work_Immersion_6Cut_Photostrip_${Date.now()}.png`;
+                link.href = exportCanvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast('Work Immersion PNG downloaded!');
+            });
+
+            btnCopyImage.addEventListener('click', () => {
+                renderPhotostrip();
+                try {
+                    exportCanvas.toBlob(async (blob) => {
+                        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                        showToast('Copied strip to clipboard!');
+                    });
+                } catch (e) {
+                    showToast('Use Download button to save PNG!');
+                }
+            });
+
+            btnResetAll.addEventListener('click', () => {
+                for (let i = 0; i < 6; i++) framesData[i] = null;
+                activeFrame = 1;
+                renderFramesPickerUI();
+                renderPhotostrip();
+                showToast('All 6 photo slots cleared!');
+            });
+
+            // Initialize Studio
+            renderFramesPickerUI();
+            renderPhotostrip();
+            initCamera();
+        });
+    </script>
+</body>
+</html>
